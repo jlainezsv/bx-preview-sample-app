@@ -1,0 +1,46 @@
+<bx:output>
+<aside class="sidebar" id="app-sidebar" :class="{ 'is-open': sidebarOpen }" aria-label="Primary navigation">
+	<div class="sidebar-head">
+		<a href="/dashboard" class="brand" aria-label="Studio Board home">
+			<span class="brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 32 32" fill="none">
+					<path d="M9 21.6c2.2 1.8 4.6 2.7 7.2 2.7 3.3 0 5.5-1.5 5.5-3.8 0-2-1.4-3.1-4.7-3.9l-2.3-.6c-1.8-.5-2.6-1.2-2.6-2.2 0-1.5 1.5-2.5 3.8-2.5 2 0 3.8.6 5.4 1.7" stroke="##14161B" stroke-width="2.6" stroke-linecap="round"/>
+				</svg>
+			</span>
+			<span class="brand-copy">
+				<span class="brand-name">Studio Board</span>
+				<span class="brand-tag">Design Operations</span>
+			</span>
+		</a>
+		<button type="button" class="sidebar-close" @click="sidebarOpen = false" aria-label="Close navigation" data-testid="sidebar-close">
+			<svg class="icon" aria-hidden="true"><use href="##i-close"></use></svg>
+		</button>
+	</div>
+
+	<nav class="side-nav" aria-label="Workspace">
+		<div class="side-section-label">Workspace</div>
+		<a href="/dashboard" class="side-link #prc.activeNav eq 'dashboard' ? 'is-active' : ''#" data-testid="nav-dashboard" aria-current="#prc.activeNav eq 'dashboard' ? 'page' : 'false'#">
+			<svg class="icon" aria-hidden="true"><use href="##i-dashboard"></use></svg>
+			<span>Dashboard</span>
+		</a>
+		<a href="/projects" class="side-link #prc.activeNav eq 'projects' ? 'is-active' : ''#" data-testid="nav-projects" aria-current="#prc.activeNav eq 'projects' ? 'page' : 'false'#">
+			<svg class="icon" aria-hidden="true"><use href="##i-projects"></use></svg>
+			<span>Projects</span>
+		</a>
+	</nav>
+
+	<div class="side-footer">
+		<div class="workspace-card">
+			<div class="workspace-eyebrow"><span class="workspace-dot"></span> Studio workspace</div>
+			<div class="workspace-title">Design &amp; Brand Studio</div>
+			<div class="workspace-meta">
+				<strong>#prc.sidebarTotal#</strong> projects &middot; <strong>#prc.sidebarActive#</strong> active
+			</div>
+			<div class="workspace-meta">
+				<strong>#prc.sidebarInReview#</strong> in review &middot; local mockup data
+			</div>
+		</div>
+		<p class="sidebar-footnote">A standalone Studio Board mockup. All content is fictional and resets with the application.</p>
+	</div>
+</aside>
+</bx:output>

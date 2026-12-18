@@ -1,0 +1,11 @@
+{
+	"port": 8091,
+	"host": "127.0.0.1",
+	"webRoot": "./public",
+	"configPath": "./runtime/boxlang.json",
+	"debug": false,
+	"rewrites": true,
+	"rewriteFileName": "index.bxm",
+	"healthCheck": true,
+	"envFile": ".env"
+}

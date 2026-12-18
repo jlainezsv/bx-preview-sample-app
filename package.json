@@ -1,0 +1,17 @@
+{
+	"name": "studio-board",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Studio Board — a standalone BoxLang and ColdBox mockup for design project management.",
+	"scripts": {
+		"build:assets": "node scripts/copy-vendor.mjs && sass resources/scss/app.scss public/includes/css/app.css --style=compressed --no-source-map --load-path=node_modules",
+		"watch:css": "sass --watch resources/scss/app.scss:public/includes/css/app.css --style=expanded --load-path=node_modules",
+		"validate": "boxlang scripts/validate.bx"
+	},
+	"devDependencies": {
+		"@fontsource-variable/plus-jakarta-sans": "5.3.1",
+		"alpinejs": "3.17.6",
+		"bootstrap": "5.3.8",
+		"sass": "1.109.0"
+	}
+}

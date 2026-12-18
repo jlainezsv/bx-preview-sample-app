@@ -1,0 +1,502 @@
+{
+	"people": {
+		"Maya Chen": { "role": "Creative Director", "tone": "violet" },
+		"Daniel Okafor": { "role": "Product Design Lead", "tone": "teal" },
+		"Sofia Martinez": { "role": "Brand Strategist", "tone": "amber" },
+		"Elena Rossi": { "role": "Packaging Designer", "tone": "rose" },
+		"Jonas Weber": { "role": "UX Lead", "tone": "blue" },
+		"Priya Nair": { "role": "Editorial Director", "tone": "lime" },
+		"Noah Bennett": { "role": "Motion Designer", "tone": "coral" },
+		"Clara Jensen": { "role": "UI Designer", "tone": "slate" },
+		"Theo Laurent": { "role": "Content Strategist", "tone": "teal" }
+	},
+	"projects": [
+		{
+			"id": "tidewater-hospitality-identity",
+			"name": "Tidewater Hospitality Identity",
+			"client": "Tidewater Resorts",
+			"category": "Brand Identity",
+			"status": "active",
+			"owner": "Sofia Martinez",
+			"dueInDays": 4,
+			"startedDaysAgo": 52,
+			"updatedHoursAgo": 52,
+			"description": "A coastal hospitality identity for Tidewater's new boutique resort collection, balancing quiet luxury with a warm sense of place.",
+			"brief": [
+				"Tidewater Resorts is opening three boutique properties along the Atlantic coast and needs a unified identity that still lets each location feel distinct. The system spans signage, stationery, guest apparel, and a refined digital presence.",
+				"The direction pairs a confident serif wordmark with a soft salt-air palette and hand-drawn tidal marks. The team is finalizing guidelines and preparing production-ready files for the first property launch."
+			],
+			"deliverables": [
+				"Primary and secondary logo system",
+				"Brand guidelines (48 pages)",
+				"Stationery and guest touchpoint suite",
+				"Signage and wayfinding specifications"
+			],
+			"team": ["Sofia Martinez", "Maya Chen", "Elena Rossi", "Theo Laurent"],
+			"milestones": [
+				{ "title": "Discovery and positioning", "dueInDays": -38, "status": "done" },
+				{ "title": "Core identity concepts", "dueInDays": -12, "status": "done" },
+				{ "title": "Guidelines and asset handoff", "dueInDays": 4, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "tidewater-1", "title": "Finalize brand guidelines layout", "status": "in_progress", "priority": "high", "assignee": "Sofia Martinez", "tag": "Guidelines", "dueInDays": 1 },
+				{ "id": "tidewater-2", "title": "Proof stationery paper stocks", "status": "in_progress", "priority": "medium", "assignee": "Elena Rossi", "tag": "Production", "dueInDays": 2 },
+				{ "id": "tidewater-3", "title": "Export signage artwork package", "status": "todo", "priority": "high", "assignee": "Maya Chen", "tag": "Signage", "dueInDays": 3 },
+				{ "id": "tidewater-4", "title": "Write guest welcome copy", "status": "done", "priority": "medium", "assignee": "Theo Laurent", "tag": "Voice", "dueInDays": -2 },
+				{ "id": "tidewater-5", "title": "Approve tonal palette for digital", "status": "done", "priority": "medium", "assignee": "Sofia Martinez", "tag": "Identity", "dueInDays": -5 }
+			]
+		},
+		{
+			"id": "lumen-design-system",
+			"name": "Lumen Design System",
+			"client": "Lumen Labs",
+			"category": "Design System",
+			"status": "in_review",
+			"owner": "Sofia Martinez",
+			"dueInDays": 5,
+			"startedDaysAgo": 88,
+			"updatedHoursAgo": 2,
+			"description": "A modular design system for Lumen Labs' analytics platform, aligning tokens, components, and documentation in one shared library.",
+			"brief": [
+				"Lumen Labs' product teams were working from four diverging UI kits. We consolidated them into a single token-driven system with accessible components, clear usage notes, and a contribution model for future growth.",
+				"The system is now in final review. Engineering has implemented the core tokens, and the remaining work focuses on documentation polish and a few edge-case component states."
+			],
+			"deliverables": [
+				"Core design tokens and theming",
+				"42 documented UI components",
+				"Accessibility and content guidelines",
+				"Figma library governance model"
+			],
+			"team": ["Sofia Martinez", "Clara Jensen", "Jonas Weber", "Daniel Okafor"],
+			"milestones": [
+				{ "title": "Component audit", "dueInDays": -64, "status": "done" },
+				{ "title": "Token architecture", "dueInDays": -30, "status": "done" },
+				{ "title": "Documentation review", "dueInDays": 5, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "lumen-1", "title": "Resolve data table density states", "status": "in_progress", "priority": "high", "assignee": "Clara Jensen", "tag": "Components", "dueInDays": 1 },
+				{ "id": "lumen-2", "title": "Review form validation guidance", "status": "todo", "priority": "medium", "assignee": "Jonas Weber", "tag": "Documentation", "dueInDays": 2 },
+				{ "id": "lumen-3", "title": "Publish v1.0 component changelog", "status": "todo", "priority": "medium", "assignee": "Sofia Martinez", "tag": "Release", "dueInDays": 4 },
+				{ "id": "lumen-4", "title": "Audit color tokens for WCAG AA", "status": "done", "priority": "high", "assignee": "Clara Jensen", "tag": "Accessibility", "dueInDays": -4 },
+				{ "id": "lumen-5", "title": "Document contribution workflow", "status": "done", "priority": "low", "assignee": "Daniel Okafor", "tag": "Governance", "dueInDays": -8 }
+			]
+		},
+		{
+			"id": "verdant-skincare-launch",
+			"name": "Verdant Skincare Launch",
+			"client": "Verdant Botanicals",
+			"category": "Packaging",
+			"status": "active",
+			"owner": "Elena Rossi",
+			"dueInDays": 6,
+			"startedDaysAgo": 41,
+			"updatedHoursAgo": 7,
+			"description": "Packaging and launch visuals for a six-product botanical skincare range, built around recyclable materials and a fresh, apothecary-inspired look.",
+			"brief": [
+				"Verdant Botanicals is launching six face and body care products with a focus on refillable glass and post-consumer paperboard. The packaging system needs to feel clinical yet inviting, with clear ingredient storytelling.",
+				"Production files are being prepared for the primary cartons and labels. The launch campaign visuals will extend the packaging language into social and retail displays."
+			],
+			"deliverables": [
+				"Six carton and label designs",
+				"Ingredient iconography set",
+				"Retail display concept",
+				"Launch social templates"
+			],
+			"team": ["Elena Rossi", "Sofia Martinez", "Theo Laurent", "Maya Chen"],
+			"milestones": [
+				{ "title": "Structural packaging review", "dueInDays": -24, "status": "done" },
+				{ "title": "Artwork approval", "dueInDays": -4, "status": "done" },
+				{ "title": "Print production handoff", "dueInDays": 6, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "verdant-1", "title": "Prepare dielines for print vendor", "status": "in_progress", "priority": "high", "assignee": "Elena Rossi", "tag": "Production", "dueInDays": 1 },
+				{ "id": "verdant-2", "title": "Check ingredient copy on cartons", "status": "in_progress", "priority": "medium", "assignee": "Theo Laurent", "tag": "Copy", "dueInDays": 2 },
+				{ "id": "verdant-3", "title": "Design refill pouch label", "status": "todo", "priority": "medium", "assignee": "Sofia Martinez", "tag": "Packaging", "dueInDays": 3 },
+				{ "id": "verdant-4", "title": "Create retail display mockup", "status": "todo", "priority": "low", "assignee": "Maya Chen", "tag": "Launch", "dueInDays": 5 },
+				{ "id": "verdant-5", "title": "Approve foil stamp samples", "status": "done", "priority": "medium", "assignee": "Elena Rossi", "tag": "Samples", "dueInDays": -2 }
+			]
+		},
+		{
+			"id": "solstice-campaign",
+			"name": "Solstice Campaign",
+			"client": "Solstice Outdoors",
+			"category": "Campaign",
+			"status": "in_review",
+			"owner": "Maya Chen",
+			"dueInDays": 8,
+			"startedDaysAgo": 35,
+			"updatedHoursAgo": 30,
+			"description": "A seasonal brand campaign for Solstice Outdoors, pairing bold typography with sun-washed photography across print, out-of-home, and social.",
+			"brief": [
+				"Solstice Outdoors is celebrating the longest days of the year with a campaign that encourages people to stay outside a little longer. The visual system uses oversized type, warm gradients, and candid trail photography.",
+				"Art direction round two is with the client. Once approved, the team will adapt the key visual into out-of-home formats, social cutdowns, and a small retail kit."
+			],
+			"deliverables": [
+				"Campaign key visual system",
+				"Out-of-home and transit layouts",
+				"Social launch toolkit",
+				"Retail window display concept"
+			],
+			"team": ["Maya Chen", "Noah Bennett", "Sofia Martinez", "Clara Jensen"],
+			"milestones": [
+				{ "title": "Campaign territory", "dueInDays": -20, "status": "done" },
+				{ "title": "Art direction round one", "dueInDays": -6, "status": "done" },
+				{ "title": "Art direction round two", "dueInDays": 8, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "solstice-1", "title": "Refine key visual typography", "status": "in_progress", "priority": "high", "assignee": "Maya Chen", "tag": "Art Direction", "dueInDays": 2 },
+				{ "id": "solstice-2", "title": "Animate 15-second social cutdown", "status": "todo", "priority": "medium", "assignee": "Noah Bennett", "tag": "Motion", "dueInDays": 4 },
+				{ "id": "solstice-3", "title": "Adapt layouts for transit formats", "status": "todo", "priority": "medium", "assignee": "Clara Jensen", "tag": "Production", "dueInDays": 5 },
+				{ "id": "solstice-4", "title": "Review photography selects", "status": "done", "priority": "high", "assignee": "Sofia Martinez", "tag": "Photography", "dueInDays": -3 },
+				{ "id": "solstice-5", "title": "Lock campaign tagline options", "status": "done", "priority": "medium", "assignee": "Maya Chen", "tag": "Copy", "dueInDays": -7 }
+			]
+		},
+		{
+			"id": "atlas-brand-refresh",
+			"name": "Atlas Brand Refresh",
+			"client": "Atlas Coffee Co.",
+			"category": "Brand Identity",
+			"status": "active",
+			"owner": "Maya Chen",
+			"dueInDays": 12,
+			"startedDaysAgo": 46,
+			"updatedHoursAgo": 4,
+			"description": "A warm, contemporary refresh for Atlas Coffee Co., modernizing the wordmark, cup system, and retail packaging while keeping the neighborhood feel.",
+			"brief": [
+				"Atlas Coffee Co. has grown from a single roastery into eleven neighborhood cafes. The current identity no longer holds up across packaging, signage, and digital ordering, so we are refreshing the system without losing its familiar warmth.",
+				"The new direction introduces a sharper wordmark, a confident terracotta-and-cream palette, and a flexible label system that scales from single-origin bags to seasonal drinks. Logo exploration is complete and packaging mockups are underway."
+			],
+			"deliverables": [
+				"Refreshed wordmark and monogram",
+				"Retail bag and cup system",
+				"Brand guidelines and usage rules",
+				"Launch presentation and asset kit"
+			],
+			"team": ["Maya Chen", "Elena Rossi", "Sofia Martinez", "Priya Nair"],
+			"milestones": [
+				{ "title": "Brand audit and workshops", "dueInDays": -30, "status": "done" },
+				{ "title": "Wordmark and color exploration", "dueInDays": -8, "status": "done" },
+				{ "title": "Packaging system and guidelines", "dueInDays": 12, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "atlas-1", "title": "Finalize wordmark refinements", "status": "in_progress", "priority": "high", "assignee": "Maya Chen", "tag": "Brand Marks", "dueInDays": 2 },
+				{ "id": "atlas-2", "title": "Build retail bag mockups", "status": "todo", "priority": "medium", "assignee": "Elena Rossi", "tag": "Packaging", "dueInDays": 5 },
+				{ "id": "atlas-3", "title": "Audit color contrast across applications", "status": "done", "priority": "high", "assignee": "Sofia Martinez", "tag": "Guidelines", "dueInDays": -1 },
+				{ "id": "atlas-4", "title": "Prepare client presentation deck", "status": "todo", "priority": "high", "assignee": "Maya Chen", "tag": "Presentation", "dueInDays": 4 },
+				{ "id": "atlas-5", "title": "Source photography for brand library", "status": "in_progress", "priority": "low", "assignee": "Priya Nair", "tag": "Art Direction", "dueInDays": 7 },
+				{ "id": "atlas-6", "title": "Stakeholder review of identity system", "status": "done", "priority": "medium", "assignee": "Sofia Martinez", "tag": "Review", "dueInDays": -3 }
+			]
+		},
+		{
+			"id": "meridian-web-experience",
+			"name": "Meridian Web Experience",
+			"client": "Meridian Capital",
+			"category": "Web Experience",
+			"status": "active",
+			"owner": "Jonas Weber",
+			"dueInDays": 18,
+			"startedDaysAgo": 60,
+			"updatedHoursAgo": 19,
+			"description": "A redesigned marketing site and insights hub for Meridian Capital, focused on clarity, credibility, and a calmer reading experience.",
+			"brief": [
+				"Meridian Capital's website had grown organically for years. We are rebuilding the information architecture around three audience paths and introducing an editorial system for research and market commentary.",
+				"Wireframes are approved and the design team is moving into high-fidelity screens. Engineering will begin implementation once the core page templates and component library are handed off."
+			],
+			"deliverables": [
+				"Information architecture and sitemap",
+				"High-fidelity page templates",
+				"Component library and states",
+				"Design-to-development handoff notes"
+			],
+			"team": ["Jonas Weber", "Clara Jensen", "Theo Laurent", "Daniel Okafor"],
+			"milestones": [
+				{ "title": "Stakeholder interviews", "dueInDays": -42, "status": "done" },
+				{ "title": "Wireframes and IA", "dueInDays": -18, "status": "done" },
+				{ "title": "High-fidelity design", "dueInDays": 18, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "meridian-1", "title": "Design insights article template", "status": "in_progress", "priority": "high", "assignee": "Clara Jensen", "tag": "Templates", "dueInDays": 6 },
+				{ "id": "meridian-2", "title": "Write navigation and CTA copy", "status": "in_progress", "priority": "medium", "assignee": "Theo Laurent", "tag": "Content", "dueInDays": 8 },
+				{ "id": "meridian-3", "title": "Prototype mobile navigation", "status": "todo", "priority": "high", "assignee": "Jonas Weber", "tag": "Prototype", "dueInDays": 10 },
+				{ "id": "meridian-4", "title": "Define responsive spacing rules", "status": "todo", "priority": "medium", "assignee": "Daniel Okafor", "tag": "System", "dueInDays": 12 },
+				{ "id": "meridian-5", "title": "Complete homepage visual design", "status": "done", "priority": "high", "assignee": "Clara Jensen", "tag": "Homepage", "dueInDays": -4 },
+				{ "id": "meridian-6", "title": "Validate IA with client team", "status": "done", "priority": "medium", "assignee": "Jonas Weber", "tag": "Research", "dueInDays": -16 }
+			]
+		},
+		{
+			"id": "orbit-analytics-dashboard",
+			"name": "Orbit Analytics Dashboard",
+			"client": "Orbit Analytics",
+			"category": "Product Design",
+			"status": "active",
+			"owner": "Jonas Weber",
+			"dueInDays": 21,
+			"startedDaysAgo": 28,
+			"updatedHoursAgo": 26,
+			"description": "A ground-up redesign of Orbit's reporting dashboard, turning dense data into clear, scannable insights for operations teams.",
+			"brief": [
+				"Orbit Analytics helps logistics teams monitor fleet performance in real time. Their existing dashboard prioritizes every metric equally, which makes it hard for users to spot anomalies quickly.",
+				"We are introducing a layered overview with prioritized alerts, saved views, and a more legible charting system. Early flows are complete and the team is exploring the main dashboard layout."
+			],
+			"deliverables": [
+				"User flows and dashboard architecture",
+				"Core dashboard screens",
+				"Data visualization style guide",
+				"Interactive prototype"
+			],
+			"team": ["Jonas Weber", "Daniel Okafor", "Clara Jensen"],
+			"milestones": [
+				{ "title": "User interviews and synthesis", "dueInDays": -14, "status": "done" },
+				{ "title": "Dashboard concept directions", "dueInDays": -2, "status": "done" },
+				{ "title": "High-fidelity prototype", "dueInDays": 21, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "orbit-1", "title": "Design alert prioritization panel", "status": "in_progress", "priority": "high", "assignee": "Jonas Weber", "tag": "Dashboard", "dueInDays": 5 },
+				{ "id": "orbit-2", "title": "Define chart color and axis system", "status": "in_progress", "priority": "medium", "assignee": "Daniel Okafor", "tag": "Data Viz", "dueInDays": 9 },
+				{ "id": "orbit-3", "title": "Design saved views flow", "status": "todo", "priority": "medium", "assignee": "Clara Jensen", "tag": "Flows", "dueInDays": 12 },
+				{ "id": "orbit-4", "title": "Map empty and loading states", "status": "todo", "priority": "low", "assignee": "Clara Jensen", "tag": "States", "dueInDays": 15 },
+				{ "id": "orbit-5", "title": "Synthesize interview findings", "status": "done", "priority": "high", "assignee": "Jonas Weber", "tag": "Research", "dueInDays": -9 }
+			]
+		},
+		{
+			"id": "northstar-mobile-app",
+			"name": "Northstar Mobile App",
+			"client": "Northstar Health",
+			"category": "Product Design",
+			"status": "active",
+			"owner": "Daniel Okafor",
+			"dueInDays": 24,
+			"startedDaysAgo": 72,
+			"updatedHoursAgo": 11,
+			"description": "A patient companion app for Northstar Health, simplifying appointment booking, care plans, and medication reminders in one calm interface.",
+			"brief": [
+				"Northstar Health is consolidating three patient-facing tools into a single mobile companion. The product needs to feel reassuring and accessible for a wide range of users, including older patients and caregivers.",
+				"We are currently designing the onboarding and care plan sections. Usability testing on the booking flow surfaced two navigation issues that the team is addressing before the next review."
+			],
+			"deliverables": [
+				"Onboarding and account setup flow",
+				"Appointment booking experience",
+				"Care plan and medication reminders",
+				"Usability test report"
+			],
+			"team": ["Daniel Okafor", "Clara Jensen", "Jonas Weber", "Theo Laurent"],
+			"milestones": [
+				{ "title": "Discovery and accessibility research", "dueInDays": -54, "status": "done" },
+				{ "title": "Booking flow usability test", "dueInDays": -10, "status": "done" },
+				{ "title": "Care plan and reminders design", "dueInDays": 24, "status": "current" }
+			],
+			"tasks": [
+				{ "id": "northstar-1", "title": "Rework booking calendar navigation", "status": "in_progress", "priority": "high", "assignee": "Daniel Okafor", "tag": "Booking", "dueInDays": 7 },
+				{ "id": "northstar-2", "title": "Design medication reminder cards", "status": "in_progress", "priority": "high", "assignee": "Clara Jensen", "tag": "Reminders", "dueInDays": 10 },
+				{ "id": "northstar-3", "title": "Simplify onboarding copy", "status": "todo", "priority": "medium", "assignee": "Theo Laurent", "tag": "Content", "dueInDays": 12 },
+				{ "id": "northstar-4", "title": "Prototype caregiver handoff", "status": "todo", "priority": "medium", "assignee": "Jonas Weber", "tag": "Prototype", "dueInDays": 16 },
+				{ "id": "northstar-5", "title": "Complete accessibility contrast audit", "status": "done", "priority": "high", "assignee": "Clara Jensen", "tag": "Accessibility", "dueInDays": -5 },
+				{ "id": "northstar-6", "title": "Run usability test session notes", "status": "done", "priority": "medium", "assignee": "Daniel Okafor", "tag": "Research", "dueInDays": -14 }
+			]
+		},
+		{
+			"id": "kinetic-motion-language",
+			"name": "Kinetic Motion Language",
+			"client": "Kinetic Sports",
+			"category": "Motion",
+			"status": "on_hold",
+			"owner": "Maya Chen",
+			"dueInDays": 28,
+			"startedDaysAgo": 22,
+			"updatedHoursAgo": 76,
+			"description": "A motion identity for Kinetic Sports, defining how the brand moves across broadcast, social, and in-stadium screens.",
+			"brief": [
+				"Kinetic Sports wants a motion language that feels energetic without becoming chaotic. The system covers logo behavior, transitions, lower thirds, and social templates.",
+				"The project is paused while Kinetic finalizes its new sponsorship lineup. Initial movement studies are complete and ready to revisit once the brief is refreshed."
+			],
+			"deliverables": [
+				"Motion principles and timing rules",
+				"Logo reveal and transition system",
+				"Broadcast graphics toolkit",
+				"Social motion templates"
+			],
+			"team": ["Maya Chen", "Noah Bennett", "Clara Jensen"],
+			"milestones": [
+				{ "title": "Motion audit", "dueInDays": -12, "status": "done" },
+				{ "title": "Movement studies", "dueInDays": -1, "status": "done" },
+				{ "title": "Broadcast toolkit (paused)", "dueInDays": 28, "status": "upcoming" }
+			],
+			"tasks": [
+				{ "id": "kinetic-1", "title": "Explore logo reveal timing curves", "status": "in_progress", "priority": "medium", "assignee": "Noah Bennett", "tag": "Motion", "dueInDays": 9 },
+				{ "id": "kinetic-2", "title": "Storyboard lower-third package", "status": "todo", "priority": "medium", "assignee": "Maya Chen", "tag": "Broadcast", "dueInDays": 14 },
+				{ "id": "kinetic-3", "title": "Draft motion principles document", "status": "todo", "priority": "low", "assignee": "Clara Jensen", "tag": "Guidelines", "dueInDays": 18 },
+				{ "id": "kinetic-4", "title": "Compile competitor motion references", "status": "done", "priority": "low", "assignee": "Noah Bennett", "tag": "Research", "dueInDays": -10 }
+			]
+		},
+		{
+			"id": "folio-editorial-redesign",
+			"name": "Folio Editorial Redesign",
+			"client": "Folio Media",
+			"category": "Editorial",
+			"status": "on_hold",
+			"owner": "Priya Nair",
+			"dueInDays": 33,
+			"startedDaysAgo": 25,
+			"updatedHoursAgo": 140,
+			"description": "A print and digital editorial redesign for Folio Media's quarterly culture journal, introducing a calmer grid and more expressive photography treatment.",
+			"brief": [
+				"Folio Media is relaunching its quarterly journal with a refreshed editorial system. The design team is developing a flexible grid, typography pairing, and section openers that work across print and tablet editions.",
+				"Work is paused while the editorial team finalizes its publishing calendar. Concept spreads and typography studies are complete, giving the project a clear starting point when it resumes."
+			],
+			"deliverables": [
+				"Editorial grid and typography system",
+				"Three sample feature spreads",
+				"Digital tablet edition templates",
+				"Production style sheet"
+			],
+			"team": ["Priya Nair", "Clara Jensen", "Theo Laurent"],
+			"milestones": [
+				{ "title": "Content and visual audit", "dueInDays": -16, "status": "done" },
+				{ "title": "Typography and grid studies", "dueInDays": -3, "status": "done" },
+				{ "title": "Sample spreads (paused)", "dueInDays": 33, "status": "upcoming" }
+			],
+			"tasks": [
+				{ "id": "folio-1", "title": "Design feature opener template", "status": "in_progress", "priority": "medium", "assignee": "Priya Nair", "tag": "Layout", "dueInDays": 15 },
+				{ "id": "folio-2", "title": "Select editorial type pairing", "status": "todo", "priority": "high", "assignee": "Clara Jensen", "tag": "Typography", "dueInDays": 18 },
+				{ "id": "folio-3", "title": "Draft digital edition style sheet", "status": "todo", "priority": "low", "assignee": "Theo Laurent", "tag": "Documentation", "dueInDays": 22 },
+				{ "id": "folio-4", "title": "Audit past issue layouts", "status": "done", "priority": "medium", "assignee": "Priya Nair", "tag": "Research", "dueInDays": -18 }
+			]
+		},
+		{
+			"id": "cinder-packaging-suite",
+			"name": "Cinder Packaging Suite",
+			"client": "Cinder Foods",
+			"category": "Packaging",
+			"status": "planning",
+			"owner": "Elena Rossi",
+			"dueInDays": 45,
+			"startedDaysAgo": 8,
+			"updatedHoursAgo": 120,
+			"description": "A new packaging suite for Cinder Foods' small-batch spice range, designed to stand out on shelf while simplifying production across nine SKUs.",
+			"brief": [
+				"Cinder Foods is preparing a nine-SKU spice range for national retail. The packaging needs to communicate heat level and origin at a glance while using a single structural format for efficient production.",
+				"The project is in early planning. The team is conducting a shelf audit and gathering requirements before starting concept development next week."
+			],
+			"deliverables": [
+				"Shelf audit and category map",
+				"Packaging architecture for nine SKUs",
+				"Label and jar design concepts",
+				"Print-ready production files"
+			],
+			"team": ["Elena Rossi", "Sofia Martinez", "Maya Chen"],
+			"milestones": [
+				{ "title": "Kickoff and shelf audit", "dueInDays": 7, "status": "current" },
+				{ "title": "Packaging concepts", "dueInDays": 26, "status": "upcoming" },
+				{ "title": "Production handoff", "dueInDays": 45, "status": "upcoming" }
+			],
+			"tasks": [
+				{ "id": "cinder-1", "title": "Complete competitor shelf audit", "status": "in_progress", "priority": "high", "assignee": "Elena Rossi", "tag": "Research", "dueInDays": 5 },
+				{ "id": "cinder-2", "title": "Gather print vendor requirements", "status": "todo", "priority": "medium", "assignee": "Sofia Martinez", "tag": "Production", "dueInDays": 8 },
+				{ "id": "cinder-3", "title": "Draft project brief and scope", "status": "done", "priority": "medium", "assignee": "Maya Chen", "tag": "Planning", "dueInDays": -2 },
+				{ "id": "cinder-4", "title": "Collect label copy for nine SKUs", "status": "todo", "priority": "medium", "assignee": "Elena Rossi", "tag": "Content", "dueInDays": 11 }
+			]
+		},
+		{
+			"id": "parcel-pine-website",
+			"name": "Parcel & Pine Website",
+			"client": "Parcel & Pine",
+			"category": "Web Experience",
+			"status": "planning",
+			"owner": "Priya Nair",
+			"dueInDays": 60,
+			"startedDaysAgo": 5,
+			"updatedHoursAgo": 170,
+			"description": "A new e-commerce storytelling site for Parcel & Pine's made-to-order furniture studio, pairing craft stories with an effortless product browsing experience.",
+			"brief": [
+				"Parcel & Pine makes solid wood furniture in small batches. Their current storefront shows products well but says little about the people and process behind them, which matters to their customers.",
+				"The project is in discovery. We are mapping the customer journey and defining the content model before any visual design begins."
+			],
+			"deliverables": [
+				"Customer journey and sitemap",
+				"Content model and page templates",
+				"Responsive visual design",
+				"Design system handoff"
+			],
+			"team": ["Priya Nair", "Jonas Weber", "Theo Laurent"],
+			"milestones": [
+				{ "title": "Discovery and content audit", "dueInDays": 14, "status": "current" },
+				{ "title": "Wireframes and content model", "dueInDays": 34, "status": "upcoming" },
+				{ "title": "Visual design", "dueInDays": 60, "status": "upcoming" }
+			],
+			"tasks": [
+				{ "id": "parcel-1", "title": "Map current customer journey", "status": "in_progress", "priority": "high", "assignee": "Jonas Weber", "tag": "Research", "dueInDays": 6 },
+				{ "id": "parcel-2", "title": "Audit existing product content", "status": "in_progress", "priority": "medium", "assignee": "Theo Laurent", "tag": "Content", "dueInDays": 9 },
+				{ "id": "parcel-3", "title": "Plan craft story interview series", "status": "todo", "priority": "low", "assignee": "Priya Nair", "tag": "Storytelling", "dueInDays": 12 },
+				{ "id": "parcel-4", "title": "Define sitemap workshop agenda", "status": "todo", "priority": "medium", "assignee": "Priya Nair", "tag": "Workshop", "dueInDays": 15 }
+			]
+		},
+		{
+			"id": "kestrel-mobility-identity",
+			"name": "Kestrel Mobility Identity",
+			"client": "Kestrel Mobility",
+			"category": "Brand Identity",
+			"status": "completed",
+			"owner": "Daniel Okafor",
+			"dueInDays": -14,
+			"startedDaysAgo": 120,
+			"updatedHoursAgo": 98,
+			"description": "A confident new identity for Kestrel Mobility's electric fleet services, spanning vehicle livery, charging stations, and a launch campaign.",
+			"brief": [
+				"Kestrel Mobility needed an identity that could scale from compact delivery vans to highway charging hubs. The system uses a clear geometric wordmark and a high-visibility safety-yellow accent.",
+				"The project is complete. All brand assets, livery specifications, and station signage templates were delivered and signed off by the client."
+			],
+			"deliverables": [
+				"Primary identity and brand marks",
+				"Vehicle livery system",
+				"Charging station signage",
+				"Brand guidelines and asset library"
+			],
+			"team": ["Daniel Okafor", "Sofia Martinez", "Maya Chen", "Noah Bennett"],
+			"milestones": [
+				{ "title": "Identity system", "dueInDays": -64, "status": "done" },
+				{ "title": "Livery and signage rollout", "dueInDays": -32, "status": "done" },
+				{ "title": "Final asset handoff", "dueInDays": -14, "status": "done" }
+			],
+			"tasks": [
+				{ "id": "kestrel-1", "title": "Deliver final identity guidelines", "status": "done", "priority": "high", "assignee": "Daniel Okafor", "tag": "Guidelines", "dueInDays": -18 },
+				{ "id": "kestrel-2", "title": "Package vehicle livery templates", "status": "done", "priority": "high", "assignee": "Maya Chen", "tag": "Livery", "dueInDays": -15 },
+				{ "id": "kestrel-3", "title": "Export charging station signage", "status": "done", "priority": "medium", "assignee": "Sofia Martinez", "tag": "Signage", "dueInDays": -14 },
+				{ "id": "kestrel-4", "title": "Hand off motion assets", "status": "done", "priority": "low", "assignee": "Noah Bennett", "tag": "Motion", "dueInDays": -14 }
+			]
+		},
+		{
+			"id": "monogram-annual-report",
+			"name": "Monogram Annual Report",
+			"client": "Monogram Foundation",
+			"category": "Editorial",
+			"status": "completed",
+			"owner": "Sofia Martinez",
+			"dueInDays": -32,
+			"startedDaysAgo": 160,
+			"updatedHoursAgo": 310,
+			"description": "An editorial annual report for the Monogram Foundation, presenting grant outcomes and community stories with clarity and warmth.",
+			"brief": [
+				"The Monogram Foundation wanted its annual report to read like a considered magazine rather than a compliance document. We designed a spacious grid, custom data pages, and a portrait-led story section.",
+				"The report is complete and has been delivered in print and accessible digital editions. The foundation reported strong engagement from grantees and board members."
+			],
+			"deliverables": [
+				"Editorial grid and typography",
+				"48-page print report",
+				"Accessible digital PDF",
+				"Data visualization templates"
+			],
+			"team": ["Sofia Martinez", "Priya Nair", "Theo Laurent"],
+			"milestones": [
+				{ "title": "Content planning", "dueInDays": -96, "status": "done" },
+				{ "title": "Layout and data pages", "dueInDays": -56, "status": "done" },
+				{ "title": "Print and digital delivery", "dueInDays": -32, "status": "done" }
+			],
+			"tasks": [
+				{ "id": "monogram-1", "title": "Proof final print run", "status": "done", "priority": "high", "assignee": "Sofia Martinez", "tag": "Print", "dueInDays": -36 },
+				{ "id": "monogram-2", "title": "Publish accessible PDF", "status": "done", "priority": "medium", "assignee": "Priya Nair", "tag": "Digital", "dueInDays": -33 },
+				{ "id": "monogram-3", "title": "Final copy edit", "status": "done", "priority": "medium", "assignee": "Theo Laurent", "tag": "Copy", "dueInDays": -40 },
+				{ "id": "monogram-4", "title": "Archive source files", "status": "done", "priority": "low", "assignee": "Sofia Martinez", "tag": "Handoff", "dueInDays": -32 }
+			]
+		}
+	]
+}

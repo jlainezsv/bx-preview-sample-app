@@ -1,0 +1,128 @@
+<bx:output>
+<div data-testid="projects-directory">
+	<div class="page-head">
+		<div class="page-head-copy">
+			<div class="page-kicker">Directory</div>
+			<h1 class="page-title">Projects</h1>
+			<p class="page-subtitle">Every engagement in the studio, from first brief to final handoff. Search by name or narrow the view by status.</p>
+		</div>
+		<div class="page-head-aside">
+			<span class="date-chip">
+				<svg class="icon icon--sm" aria-hidden="true"><use href="##i-layers"></use></svg>
+				#prc.directory.total# projects in the studio
+			</span>
+		</div>
+	</div>
+
+	<section class="directory-toolbar" aria-label="Project filters">
+		<form class="directory-search" method="get" action="/projects" role="search">
+			<div class="search-field">
+				<svg class="icon" aria-hidden="true"><use href="##i-search"></use></svg>
+				<label for="project-search" class="visually-hidden">Search projects by name</label>
+				<input
+					id="project-search"
+					class="search-input"
+					type="search"
+					name="q"
+					value="#htmlEditFormat( prc.directory.q )#"
+					placeholder="Search projects by name..."
+					autocomplete="off"
+					data-testid="project-search"
+				>
+			</div>
+			<bx:if condition="#prc.directory.status NEQ ''#">
+				<input type="hidden" name="status" value="#htmlEditFormat( prc.directory.status )#">
+			</bx:if>
+			<div class="search-actions">
+				<button type="submit" class="sb-btn sb-btn--dark" data-testid="project-search-submit">
+					<svg class="icon" aria-hidden="true"><use href="##i-search"></use></svg>
+					Search
+				</button>
+				<bx:if condition="#prc.directory.q NEQ '' OR prc.directory.status NEQ ''#">
+					<a href="/projects" class="sb-btn sb-btn--soft" data-testid="clear-filters">Clear</a>
+				</bx:if>
+			</div>
+		</form>
+
+		<div class="filter-row" role="group" aria-label="Filter projects by status">
+			<span class="filter-label">Status</span>
+			<a
+				href="/projects#prc.directory.q NEQ '' ? '?q=' & urlEncodedFormat( prc.directory.q ) : ''#"
+				class="filter-pill #prc.directory.status eq '' ? 'is-active' : ''#"
+				data-testid="status-filter-all"
+				aria-current="#prc.directory.status eq '' ? 'page' : 'false'#"
+			>All <span class="filter-pill-count">#prc.directory.counts.all#</span></a>
+			<bx:loop collection="#prc.statuses#" item="status">
+				<a
+					href="/projects?status=#status.key##prc.directory.q NEQ '' ? '&amp;q=' & urlEncodedFormat( prc.directory.q ) : ''#"
+					class="filter-pill #prc.directory.status eq status.key ? 'is-active' : ''#"
+					data-testid="status-filter-#status.key#"
+					aria-current="#prc.directory.status eq status.key ? 'page' : 'false'#"
+				>#status.label# <span class="filter-pill-count">#prc.directory.counts[ status.key ]#</span></a>
+			</bx:loop>
+		</div>
+	</section>
+
+	<div class="directory-summary" aria-live="polite">
+		<span data-testid="project-count">
+			Showing <strong>#prc.directory.visible#</strong> of <strong>#prc.directory.total#</strong> projects
+			<bx:if condition="#prc.directory.q NEQ ''#"> matching &ldquo;<strong>#htmlEditFormat( prc.directory.q )#</strong>&rdquo;</bx:if>
+			<bx:if condition="#prc.directory.status NEQ ''#"> with status <strong>#htmlEditFormat( prc.directory.statusLabel )#</strong></bx:if>
+		</span>
+		<bx:if condition="#prc.directory.q NEQ '' OR prc.directory.status NEQ ''#">
+			<a class="sb-link" href="/projects">Reset all filters <svg class="icon" aria-hidden="true"><use href="##i-arrow-right"></use></svg></a>
+		</bx:if>
+	</div>
+
+	<bx:if condition="#prc.directory.visible EQ 0#">
+		<div class="empty-state" data-testid="projects-empty">
+			<div class="empty-state-icon" aria-hidden="true"><svg class="icon"><use href="##i-search"></use></svg></div>
+			<h2 class="empty-state-title">No projects match your filters</h2>
+			<p class="empty-state-text">Try a different project name or clear the status filter to see the full studio directory.</p>
+			<div class="empty-state-actions">
+				<a href="/projects" class="sb-btn sb-btn--dark">Clear filters</a>
+			</div>
+		</div>
+	<bx:else>
+		<div class="projects-grid" data-testid="projects-grid">
+			<bx:loop collection="#prc.directory.projects#" item="project">
+				<article class="project-card" data-testid="project-card-#project.id#" data-project-id="#project.id#" data-project-status="#project.status#">
+					<div class="project-card-top">
+						<span class="status-badge status-badge--#project.statusTone#">#project.statusLabel#</span>
+						<span class="project-category">#htmlEditFormat( project.category )#</span>
+					</div>
+
+					<h2 class="project-card-title">
+						<a href="/projects/#project.id#" class="stretched-link" data-testid="project-link-#project.id#">#htmlEditFormat( project.name )#</a>
+					</h2>
+					<p class="project-card-desc">#htmlEditFormat( project.description )#</p>
+
+					<div class="project-progress">
+						<div class="project-progress-meta">
+							<span>Progress &middot; #project.doneTaskCount#/#project.totalTaskCount# tasks</span>
+							<strong>#project.progressPercent#%</strong>
+						</div>
+						<div class="progress-track">
+							<span class="progress-track-fill progress-track-fill--lime" style="width:#project.progressPercent#%"></span>
+						</div>
+					</div>
+
+					<div class="project-card-footer">
+						<div class="owner-chip">
+							<span class="avatar avatar--#project.ownerInfo.tone#" aria-hidden="true">#project.ownerInfo.initials#</span>
+							<span class="owner-chip-copy">
+								<span class="owner-chip-name">#htmlEditFormat( project.ownerInfo.name )#</span>
+								<span class="owner-chip-role">#htmlEditFormat( project.ownerInfo.role )#</span>
+							</span>
+						</div>
+						<span class="due-meta due-meta--#project.dueTone#">
+							<svg class="icon" aria-hidden="true"><use href="##i-calendar"></use></svg>
+							#project.dueFormatted#
+						</span>
+					</div>
+				</article>
+			</bx:loop>
+		</div>
+	</bx:if>
+</div>
+</bx:output>

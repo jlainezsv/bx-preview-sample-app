@@ -1,0 +1,25 @@
+/**
+ * Studio Board application router.
+ * https://coldbox.ortusbooks.com/the-basics/routing
+ */
+class {
+
+	function configure(){
+		// Root redirects to the dashboard through Main.index
+		route( "/" ).to( "Main.index" );
+
+		// Application routes
+		route( "/dashboard" ).to( "Dashboard.index" );
+		route( "/projects/:id" ).to( "Projects.show" );
+		route( "/projects" ).to( "Projects.index" );
+
+		// Lightweight health endpoint
+		route( "/healthcheck", function( event, rc, prc ){
+			return "Ok!";
+		} );
+
+		// Conventions-based fallback for any other event-style URL
+		route( ":handler/:action?" ).end();
+	}
+
+}

@@ -1,0 +1,16 @@
+class extends="coldbox.system.EventHandler" {
+
+	property name="projectService" inject="ProjectService";
+
+	/**
+	 * Studio dashboard with calculated summary indicators.
+	 */
+	function index( event, rc, prc ){
+		prc.pageTitle   = "Dashboard";
+		prc.pageEyebrow = "Overview";
+		prc.activeNav   = "dashboard";
+		prc.dashboard   = projectService.getDashboard();
+		event.setView( "dashboard/index" );
+	}
+
+}

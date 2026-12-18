@@ -1,0 +1,64 @@
+@font-face {
+	font-family: "Plus Jakarta Sans Variable";
+	font-style: normal;
+	font-display: swap;
+	font-weight: 200 800;
+	src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+:root {
+	--sb-font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	--sb-ink: #17191f;
+	--sb-ink-2: #23262f;
+	--sb-text: #1d2028;
+	--sb-muted: #6c7280;
+	--sb-faint: #9298a5;
+	--sb-paper: #f4f3ef;
+	--sb-paper-2: #efede6;
+	--sb-surface: #ffffff;
+	--sb-surface-soft: #fbfaf7;
+	--sb-line: #e8e5dd;
+	--sb-line-strong: #d8d4c9;
+
+	--sb-sidebar: #14161b;
+	--sb-sidebar-text: #a2a8b6;
+	--sb-sidebar-active: #242833;
+	--sb-lime: #c9f27c;
+	--sb-lime-deep: #7aa22d;
+	--sb-lime-soft: #effad8;
+
+	--sb-indigo: #4a5cf5;
+	--sb-indigo-dark: #3545d8;
+	--sb-indigo-soft: #eef0ff;
+
+	--sb-green: #167a54;
+	--sb-green-soft: #e5f5ed;
+	--sb-violet: #6242c9;
+	--sb-violet-soft: #f0ebfe;
+	--sb-blue: #1f61b8;
+	--sb-blue-soft: #e7f1fe;
+	--sb-amber: #a45f06;
+	--sb-amber-soft: #fdf2e1;
+	--sb-red: #b42318;
+	--sb-red-soft: #fdecea;
+	--sb-slate: #4e5968;
+	--sb-slate-soft: #eef0f3;
+
+	--sb-radius-sm: 10px;
+	--sb-radius-md: 14px;
+	--sb-radius-lg: 20px;
+	--sb-radius-xl: 26px;
+
+	--sb-shadow-sm: 0 1px 2px rgba(23, 25, 31, 0.05), 0 1px 1px rgba(23, 25, 31, 0.03);
+	--sb-shadow-md: 0 16px 40px -18px rgba(23, 25, 31, 0.28);
+	--sb-shadow-lg: 0 28px 60px -24px rgba(23, 25, 31, 0.35);
+
+	--sb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	--bs-body-font-family: var(--sb-font);
+	--bs-body-color: var(--sb-text);
+	--bs-body-bg: var(--sb-paper);
+	--bs-link-color: var(--sb-indigo);
+	--bs-link-hover-color: var(--sb-indigo-dark);
+}

@@ -1,0 +1,44 @@
+class extends="coldbox.system.EventHandler" {
+
+	property name="projectService" inject="ProjectService";
+
+	/**
+	 * Project directory with optional name search and status filter.
+	 */
+	function index( event, rc, prc ){
+		prc.pageTitle   = "Projects";
+		prc.pageEyebrow = "Directory";
+		prc.activeNav   = "projects";
+		prc.directory   = projectService.searchProjects(
+			q      = rc.q ?: "",
+			status = rc.status ?: ""
+		);
+		prc.statuses    = projectService.getStatuses();
+		event.setView( "projects/index" );
+	}
+
+	/**
+	 * Project details. Unknown identifiers return HTTP 404.
+	 */
+	function show( event, rc, prc ){
+		var project = projectService.getProject( rc.id ?: "" );
+
+		prc.activeNav   = "projects";
+		prc.pageEyebrow = "Project";
+
+		if ( isNull( project ) ) {
+			event.setHTTPHeader( statusCode = 404, statusText = "Not Found" );
+			prc.pageTitle       = "Project not found";
+			prc.notFoundTitle   = "Project not found";
+			prc.notFoundMessage = 'No project matches the identifier "' & ( rc.id ?: "" ) & '". It may have been moved, or it never existed.';
+			prc.notFoundCode    = "404";
+			event.setView( "notfound/index" );
+			return;
+		}
+
+		prc.pageTitle = project.name;
+		prc.project   = project;
+		event.setView( "projects/show" );
+	}
+
+}

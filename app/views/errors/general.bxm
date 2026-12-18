@@ -1,0 +1,11 @@
+<bx:output>
+<div class="empty-state" data-testid="error-state" style="padding:60px 24px 66px;">
+	<div class="empty-state-icon" aria-hidden="true"><svg class="icon"><use href="##i-alert"></use></svg></div>
+	<h1 class="empty-state-title">Something went wrong</h1>
+	<p class="empty-state-text">#htmlEditFormat( prc.errorMessage ?: "An unexpected error interrupted this request. Please try again." )#</p>
+	<div class="empty-state-actions">
+		<a href="/dashboard" class="sb-btn sb-btn--dark">Back to dashboard</a>
+		<a href="/projects" class="sb-btn">Browse projects</a>
+	</div>
+</div>
+</bx:output>

@@ -1,0 +1,18 @@
+<bx:output>
+<div class="empty-state" data-testid="not-found" style="padding:60px 24px 66px;">
+	<div class="not-found-code" aria-hidden="true">4<span>0</span>4</div>
+	<div class="empty-state-icon" aria-hidden="true" style="margin-top:18px;"><svg class="icon"><use href="##i-compass"></use></svg></div>
+	<h1 class="empty-state-title" data-testid="not-found-title">#htmlEditFormat( prc.notFoundTitle ?: "Page not found" )#</h1>
+	<p class="empty-state-text" data-testid="not-found-message">#htmlEditFormat( prc.notFoundMessage ?: "The page you are looking for does not exist or has moved." )#</p>
+	<div class="empty-state-actions">
+		<a href="/projects" class="sb-btn sb-btn--dark" data-testid="not-found-projects-link">
+			<svg class="icon" aria-hidden="true"><use href="##i-projects"></use></svg>
+			Browse projects
+		</a>
+		<a href="/dashboard" class="sb-btn" data-testid="not-found-dashboard-link">
+			<svg class="icon" aria-hidden="true"><use href="##i-dashboard"></use></svg>
+			Back to dashboard
+		</a>
+	</div>
+</div>
+</bx:output>

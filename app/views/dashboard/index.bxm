@@ -1,0 +1,205 @@
+<bx:output>
+<div data-testid="dashboard">
+	<div class="page-head">
+		<div class="page-head-copy">
+			<div class="page-kicker">Studio overview</div>
+			<h1 class="page-title">Studio overview</h1>
+			<p class="page-subtitle">Track active work, upcoming deadlines, and recent activity across the studio at a glance.</p>
+		</div>
+		<div class="page-head-aside">
+			<span class="date-chip">
+				<svg class="icon icon--sm" aria-hidden="true"><use href="##i-calendar"></use></svg>
+				#htmlEditFormat( prc.dashboard.todayFormatted )#
+			</span>
+		</div>
+	</div>
+
+	<section class="kpi-grid" aria-label="Project summary indicators">
+		<article class="kpi-card kpi-card--ink">
+			<div class="kpi-head">
+				<span class="kpi-label">Total projects</span>
+				<span class="kpi-icon" aria-hidden="true"><svg class="icon"><use href="##i-folder-open"></use></svg></span>
+			</div>
+			<div class="kpi-value" data-testid="kpi-total-projects">#prc.dashboard.stats.totalProjects#</div>
+			<div class="kpi-note"><span class="kpi-note-dot kpi-note-dot--lime"></span><span>Across <strong>#prc.dashboard.stats.clientCount#</strong> client accounts</span></div>
+		</article>
+
+		<article class="kpi-card">
+			<div class="kpi-head">
+				<span class="kpi-label">Active projects</span>
+				<span class="kpi-icon" aria-hidden="true"><svg class="icon"><use href="##i-trending"></use></svg></span>
+			</div>
+			<div class="kpi-value" data-testid="kpi-active-projects">#prc.dashboard.stats.activeProjects#</div>
+			<div class="kpi-note"><span class="kpi-note-dot kpi-note-dot--green"></span><span>Plus <strong>#prc.dashboard.stats.inReviewCount#</strong> awaiting client review</span></div>
+		</article>
+
+		<article class="kpi-card">
+			<div class="kpi-head">
+				<span class="kpi-label">Open tasks</span>
+				<span class="kpi-icon" aria-hidden="true"><svg class="icon"><use href="##i-check-square"></use></svg></span>
+			</div>
+			<div class="kpi-value" data-testid="kpi-open-tasks">#prc.dashboard.stats.openTasks#</div>
+			<div class="kpi-note"><span class="kpi-note-dot kpi-note-dot--indigo"></span><span><strong>#prc.dashboard.stats.completedTasks#</strong> of #prc.dashboard.stats.totalTasks# tasks completed</span></div>
+		</article>
+
+		<article class="kpi-card">
+			<div class="kpi-head">
+				<span class="kpi-label">Due this week</span>
+				<span class="kpi-icon" aria-hidden="true"><svg class="icon"><use href="##i-clock"></use></svg></span>
+			</div>
+			<div class="kpi-value" data-testid="kpi-due-this-week">#prc.dashboard.stats.dueThisWeek#</div>
+			<div class="kpi-note"><span class="kpi-note-dot kpi-note-dot--amber"></span><span>Projects due in the next 7 days</span></div>
+		</article>
+	</section>
+
+	<div class="dash-grid">
+		<section class="sb-card" aria-labelledby="upcoming-heading" data-testid="upcoming-deadlines">
+			<div class="sb-card-head">
+				<div>
+					<h2 class="sb-card-title" id="upcoming-heading">Upcoming deadlines</h2>
+					<p class="sb-card-sub">The next milestones due across open projects</p>
+				</div>
+				<a class="sb-link" href="/projects">All projects <svg class="icon" aria-hidden="true"><use href="##i-arrow-right"></use></svg></a>
+			</div>
+			<div class="sb-card-body">
+				<div class="deadline-list">
+					<bx:loop collection="#prc.dashboard.upcoming#" item="project">
+						<a class="deadline-item" href="/projects/#project.id#" data-testid="deadline-#project.id#">
+							<span class="deadline-date #project.dueTone eq 'soon' ? 'deadline-date--soon' : ''#">
+								<span class="deadline-date-month">#project.dueMonth#</span>
+								<span class="deadline-date-day">#project.dueDay#</span>
+							</span>
+							<span class="deadline-main">
+								<span class="deadline-title">#htmlEditFormat( project.name )#</span>
+								<span class="deadline-meta">
+									<span>#htmlEditFormat( project.client )#</span>
+									<span class="sep" aria-hidden="true">•</span>
+									<span class="deadline-owner">
+										<span class="avatar avatar--#project.ownerInfo.tone#" aria-hidden="true">#project.ownerInfo.initials#</span>
+										#htmlEditFormat( project.ownerInfo.name )#
+									</span>
+								</span>
+							</span>
+							<span class="deadline-right">
+								<span class="status-badge status-badge--#project.statusTone#">#project.statusLabel#</span>
+								<span class="due-pill due-pill--#project.dueTone#">#project.dueLabel#</span>
+							</span>
+						</a>
+					</bx:loop>
+				</div>
+			</div>
+		</section>
+
+		<section class="sb-card" aria-labelledby="portfolio-heading" data-testid="portfolio-status">
+			<div class="sb-card-head">
+				<div>
+					<h2 class="sb-card-title" id="portfolio-heading">Portfolio status</h2>
+					<p class="sb-card-sub">How work is distributed right now</p>
+				</div>
+			</div>
+			<div class="sb-card-body">
+				<div class="portfolio-hero">
+					<div>
+						<div class="portfolio-percent" data-testid="kpi-completion">#prc.dashboard.stats.completionPercent#%</div>
+						<div class="portfolio-caption">Overall task completion</div>
+					</div>
+					<div class="portfolio-caption text-end">
+						<strong>#prc.dashboard.stats.completedTasks#</strong> of #prc.dashboard.stats.totalTasks#<br>tasks done
+					</div>
+				</div>
+
+				<div class="status-bar" role="img" aria-label="Project status distribution">
+					<bx:loop collection="#prc.dashboard.statusBreakdown#" item="segment">
+						<bx:if condition="#segment.count GT 0#">
+							<span class="status-bar-seg status-bar-seg--#segment.tone#" style="width:#segment.percent#%" title="#segment.label#: #segment.count#"></span>
+						</bx:if>
+					</bx:loop>
+				</div>
+
+				<div class="legend-list">
+					<bx:loop collection="#prc.dashboard.statusBreakdown#" item="segment">
+						<div class="legend-row" data-testid="status-count-#segment.key#">
+							<span class="legend-label"><span class="legend-dot legend-dot--#segment.tone#"></span>#segment.label#</span>
+							<span class="legend-count">#segment.count# <small>#segment.percent#%</small></span>
+						</div>
+					</bx:loop>
+				</div>
+
+				<div class="portfolio-divider"></div>
+				<div class="portfolio-completion-row">
+					<span>Task completion</span>
+					<strong>#prc.dashboard.stats.completedTasks# / #prc.dashboard.stats.totalTasks# tasks</strong>
+				</div>
+				<div class="progress-track">
+					<span class="progress-track-fill progress-track-fill--lime" style="width:#prc.dashboard.stats.completionPercent#%"></span>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<div class="dash-grid">
+		<section class="sb-card" aria-labelledby="activity-heading" data-testid="recent-activity">
+			<div class="sb-card-head">
+				<div>
+					<h2 class="sb-card-title" id="activity-heading">Recent activity</h2>
+					<p class="sb-card-sub">Latest updates from the studio team</p>
+				</div>
+				<a class="sb-link" href="/projects">Browse projects <svg class="icon" aria-hidden="true"><use href="##i-arrow-right"></use></svg></a>
+			</div>
+			<div class="sb-card-body">
+				<div class="activity-list">
+					<bx:loop collection="#prc.dashboard.recentActivity#" item="activity">
+						<div class="activity-item">
+							<span class="avatar avatar--sm avatar--#activity.actorInfo.tone#" aria-hidden="true">#activity.actorInfo.initials#</span>
+							<div class="activity-copy">
+								<div class="activity-text">
+									<span class="activity-actor">#htmlEditFormat( activity.actor )#</span>
+									#htmlEditFormat( activity.action )#
+								</div>
+								<div class="activity-meta">
+									<a class="activity-project" href="/projects/#activity.projectId#">#htmlEditFormat( activity.projectName )#</a>
+									<span aria-hidden="true">·</span>
+									<span>#activity.projectStatusLabel#</span>
+								</div>
+							</div>
+							<span class="activity-time">#activity.timeLabel#</span>
+						</div>
+					</bx:loop>
+				</div>
+			</div>
+		</section>
+
+		<section class="sb-card" aria-labelledby="momentum-heading" data-testid="project-momentum">
+			<div class="sb-card-head">
+				<div>
+					<h2 class="sb-card-title" id="momentum-heading">Project momentum</h2>
+					<p class="sb-card-sub">Active projects ranked by task completion</p>
+				</div>
+				<a class="sb-link" href="/projects?status=active">View all <svg class="icon" aria-hidden="true"><use href="##i-arrow-right"></use></svg></a>
+			</div>
+			<div class="sb-card-body">
+				<div class="momentum-list">
+					<bx:loop collection="#prc.dashboard.momentum#" item="project">
+						<a class="momentum-item" href="/projects/#project.id#">
+							<div class="momentum-head">
+								<span class="momentum-name">#htmlEditFormat( project.name )#</span>
+								<span class="momentum-percent">#project.progressPercent#%</span>
+							</div>
+							<div class="progress-track">
+								<span class="progress-track-fill progress-track-fill--indigo" style="width:#project.progressPercent#%"></span>
+							</div>
+							<div class="momentum-meta">
+								<span class="momentum-owner">
+									<span class="avatar avatar--#project.ownerInfo.tone#" aria-hidden="true">#project.ownerInfo.initials#</span>
+									#htmlEditFormat( project.ownerInfo.name )#
+								</span>
+								<span>#project.doneTaskCount# of #project.totalTaskCount# tasks</span>
+							</div>
+						</a>
+					</bx:loop>
+				</div>
+			</div>
+		</section>
+	</div>
+</div>
+</bx:output>

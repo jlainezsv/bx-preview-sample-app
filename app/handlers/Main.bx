@@ -1,0 +1,53 @@
+class extends="coldbox.system.EventHandler" {
+
+	property name="projectService" inject="ProjectService";
+
+	/**
+	 * Root redirects to the dashboard.
+	 */
+	function index( event, rc, prc ){
+		relocate( url = "/dashboard" );
+	}
+
+	/**
+	 * Global request start handler: supplies sidebar counters and the header date.
+	 */
+	function onRequestStart( event, rc, prc ){
+		var stats            = projectService.getQuickStats();
+		prc.sidebarTotal     = stats.total;
+		prc.sidebarActive    = stats.active;
+		prc.sidebarInReview  = stats.inReview;
+		prc.headerDate       = dateFormat( now(), "EEEE, MMM d" );
+	}
+
+	function onAppInit( event, rc, prc ){
+	}
+
+	function onRequestEnd( event, rc, prc ){
+	}
+
+	function onSessionStart( event, rc, prc ){
+	}
+
+	function onSessionEnd( event, rc, prc ){
+		var sessionScope     = event.getValue( "sessionReference" );
+		var applicationScope = event.getValue( "applicationReference" );
+	}
+
+	/**
+	 * Fallback exception handler.
+	 */
+	function onException( event, rc, prc ){
+		event.setHTTPHeader( statusCode = 500, statusText = "Server Error" );
+		prc.pageTitle        = "Something went wrong";
+		prc.pageEyebrow      = "Error";
+		prc.activeNav        = "";
+		prc.sidebarTotal     = prc.sidebarTotal ?: 0;
+		prc.sidebarActive    = prc.sidebarActive ?: 0;
+		prc.sidebarInReview  = prc.sidebarInReview ?: 0;
+		prc.headerDate       = prc.headerDate ?: dateFormat( now(), "EEEE, MMM d" );
+		prc.errorMessage     = "An unexpected error interrupted this request. Please return to the dashboard and try again.";
+		event.setView( "errors/general" );
+	}
+
+}

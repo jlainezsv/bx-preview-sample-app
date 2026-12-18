@@ -1,0 +1,57 @@
+<bx:output>
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Studio Board — a fictional design project management workspace.">
+	<title>#htmlEditFormat( prc.pageTitle ?: "Studio Board" )# · Studio Board</title>
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+	<link rel="preload" href="/includes/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/includes/css/app.css">
+</head>
+<body x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+	<a href="##main-content" class="visually-hidden-focusable sb-btn sb-btn--dark" style="position:fixed;top:12px;left:12px;z-index:2000;">Skip to content</a>
+
+	#view( "partials/sprite" )#
+	#view( "partials/sidebar" )#
+
+	<div class="sidebar-backdrop" x-show="sidebarOpen" x-transition.opacity.duration.200ms @click="sidebarOpen = false" x-cloak></div>
+
+	<div class="app-main">
+		<header class="topbar">
+			<div class="topbar-left">
+				<button type="button" class="mobile-menu-btn" @click="sidebarOpen = true" aria-label="Open navigation" aria-controls="app-sidebar" :aria-expanded="sidebarOpen ? 'true' : 'false'" data-testid="mobile-menu-btn">
+					<svg class="icon" aria-hidden="true"><use href="##i-menu"></use></svg>
+				</button>
+				<nav class="topbar-crumbs" aria-label="Breadcrumb">
+					<span class="crumb-root">Studio</span>
+					<span class="crumb-sep" aria-hidden="true">/</span>
+					<span class="crumb-current">#htmlEditFormat( prc.pageTitle ?: "Dashboard" )#</span>
+				</nav>
+			</div>
+			<div class="topbar-right">
+				<span class="topbar-date">
+					<svg class="icon icon--sm" aria-hidden="true"><use href="##i-calendar"></use></svg>
+					#htmlEditFormat( prc.headerDate ?: "" )#
+				</span>
+				<div class="user-chip" title="Signed in as Maya Chen, Creative Director">
+					<span class="avatar avatar--sm avatar--violet" aria-hidden="true">MC</span>
+					<span class="user-chip-copy">
+						<span class="user-chip-name">Maya Chen</span>
+						<span class="user-chip-role">Creative Director</span>
+					</span>
+				</div>
+			</div>
+		</header>
+
+		<main class="page-content" id="main-content">
+			#view()#
+		</main>
+	</div>
+
+	<script defer src="/includes/js/studio-board.js"></script>
+	<script defer src="/includes/js/alpine.min.js"></script>
+</body>
+</html>
+</bx:output>

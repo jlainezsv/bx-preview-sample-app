@@ -1,0 +1,36 @@
+{
+	"name": "Studio Board",
+	"version": "1.0.0",
+	"author": "Studio Board",
+	"location": "forgeboxStorage",
+	"slug": "studio-board",
+	"createPackageDirectory": false,
+	"type": "mvc",
+	"language": "boxlang",
+	"keywords": "boxlang,coldbox,mockup,project-management",
+	"shortDescription": "A standalone BoxLang + ColdBox design project management mockup.",
+	"description": "Studio Board is a local-only design project management mockup built with native BoxLang, ColdBox MVC, Bootstrap 5, Alpine.js, and SCSS.",
+	"ignore": [
+		"node_modules",
+		"docs",
+		"resources",
+		"scripts"
+	],
+	"dependencies": {
+		"coldbox": "8.3.0"
+	},
+	"devDependencies": {
+		"bx-playwright": "1.0.0-snapshot"
+	},
+	"installPathConventions": {
+		"modules": "lib/modules"
+	},
+	"installPaths": {
+		"coldbox": "lib/coldbox/",
+		"bx-playwright": "lib/modules/bx-playwright/"
+	},
+	"scripts": {
+		"format": "!boxlang format --source app/,scripts/validate.bx",
+		"format:check": "!boxlang format --check --source app/,scripts/validate.bx"
+	}
+}

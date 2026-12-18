@@ -1,0 +1,18 @@
+class extends="coldbox.system.EventHandler" {
+
+	/**
+	 * Friendly 404 handler for unmatched routes and invalid events.
+	 */
+	function index( event, rc, prc ){
+		event.setHTTPHeader( statusCode = 404, statusText = "Not Found" );
+
+		prc.pageTitle       = "Page not found";
+		prc.pageEyebrow     = "404";
+		prc.activeNav       = "";
+		prc.notFoundCode    = "404";
+		prc.notFoundTitle   = "Page not found";
+		prc.notFoundMessage = "The page you are looking for does not exist or has moved. Head back to the dashboard to keep exploring the studio.";
+		event.setView( "notfound/index" );
+	}
+
+}

@@ -1,0 +1,62 @@
+[
+	{
+		"projectId": "lumen-design-system",
+		"actor": "Sofia Martinez",
+		"action": "moved 2 components into review",
+		"hoursAgo": 2
+	},
+	{
+		"projectId": "atlas-brand-refresh",
+		"actor": "Maya Chen",
+		"action": "uploaded logo exploration round 3",
+		"hoursAgo": 4
+	},
+	{
+		"projectId": "verdant-skincare-launch",
+		"actor": "Elena Rossi",
+		"action": "approved dieline proofs with print vendor",
+		"hoursAgo": 7
+	},
+	{
+		"projectId": "northstar-mobile-app",
+		"actor": "Daniel Okafor",
+		"action": "completed booking flow wireframes",
+		"hoursAgo": 11
+	},
+	{
+		"projectId": "orbit-analytics-dashboard",
+		"actor": "Jonas Weber",
+		"action": "added 6 tasks to the prototype sprint",
+		"hoursAgo": 26
+	},
+	{
+		"projectId": "solstice-campaign",
+		"actor": "Maya Chen",
+		"action": "shared art direction round 2 with client",
+		"hoursAgo": 30
+	},
+	{
+		"projectId": "tidewater-hospitality-identity",
+		"actor": "Sofia Martinez",
+		"action": "updated brand guidelines draft",
+		"hoursAgo": 52
+	},
+	{
+		"projectId": "kinetic-motion-language",
+		"actor": "Maya Chen",
+		"action": "paused project pending updated brief",
+		"hoursAgo": 76
+	},
+	{
+		"projectId": "kestrel-mobility-identity",
+		"actor": "Daniel Okafor",
+		"action": "marked project as completed",
+		"hoursAgo": 98
+	},
+	{
+		"projectId": "cinder-packaging-suite",
+		"actor": "Elena Rossi",
+		"action": "created project brief and scope",
+		"hoursAgo": 120
+	}
+]

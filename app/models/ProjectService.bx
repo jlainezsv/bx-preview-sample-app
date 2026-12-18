@@ -1,0 +1,475 @@
+/**
+ * ProjectService
+ *
+ * Loads the fictional Studio Board dataset from /content and decorates it with
+ * calculated values used by the dashboard, project directory and detail views.
+ * No database or external service is involved.
+ */
+class {
+
+	function init(){
+		variables.contentRoot = expandPath( "/content" );
+		variables.statuses   = [
+			"planning"  : { key: "planning", label: "Planning", tone: "planning" },
+			"active"    : { key: "active", label: "Active", tone: "active" },
+			"in_review" : { key: "in_review", label: "In Review", tone: "review" },
+			"on_hold"   : { key: "on_hold", label: "On Hold", tone: "hold" },
+			"completed" : { key: "completed", label: "Completed", tone: "completed" }
+		];
+		variables.priorityLabels = {
+			"high"   : "High",
+			"medium" : "Medium",
+			"low"    : "Low"
+		};
+
+		loadData();
+
+		return this;
+	}
+
+	/**
+	 * Reload dummy content from disk.
+	 */
+	function reload(){
+		loadData();
+		return this;
+	}
+
+	/**
+	 * Return all projects decorated with calculated fields.
+	 */
+	array function getAll(){
+		return variables.projects;
+	}
+
+	/**
+	 * Find a single project by its identifier.
+	 */
+	function getProject( required string id ){
+		var needle = lCase( trim( arguments.id ) );
+		for ( var project in variables.projects ) {
+			if ( lCase( project.id ) == needle ) {
+				return project;
+			}
+		}
+		return;
+	}
+
+	/**
+	 * Lightweight counters used by the persistent sidebar.
+	 */
+	struct function getQuickStats(){
+		var activeCount = 0;
+		var inReview    = 0;
+
+		for ( var project in variables.projects ) {
+			if ( project.status == "active" ) {
+				activeCount++;
+			} else if ( project.status == "in_review" ) {
+				inReview++;
+			}
+		}
+
+		return {
+			total    : arrayLen( variables.projects ),
+			active   : activeCount,
+			inReview : inReview
+		};
+	}
+
+	/**
+	 * Status definitions in display order, used by directory filter pills.
+	 */
+	array function getStatuses(){
+		return [
+			variables.statuses.planning,
+			variables.statuses.active,
+			variables.statuses.in_review,
+			variables.statuses.on_hold,
+			variables.statuses.completed
+		];
+	}
+
+	/**
+	 * Filter the project directory by name and status.
+	 */
+	struct function searchProjects( string q = "", string status = "" ){
+		var searchTerm   = trim( arguments.q );
+		var statusFilter = lCase( trim( arguments.status ) );
+		var results      = [];
+		var counts       = { all: arrayLen( variables.projects ) };
+
+		var statusLabel = "";
+		if ( !structKeyExists( variables.statuses, statusFilter ) ) {
+			statusFilter = "";
+		} else {
+			statusLabel = variables.statuses[ statusFilter ].label;
+		}
+
+		for ( var statusKey in variables.statuses ) {
+			counts[ statusKey ] = 0;
+		}
+
+		for ( var project in variables.projects ) {
+			counts[ project.status ] = counts[ project.status ] + 1;
+			var matchesName   = searchTerm == "" || findNoCase( searchTerm, project.name ) > 0;
+			var matchesStatus = statusFilter == "" || project.status == statusFilter;
+			if ( matchesName && matchesStatus ) {
+				arrayAppend( results, project );
+			}
+		}
+
+		return {
+			projects : results,
+			total    : arrayLen( variables.projects ),
+			visible  : arrayLen( results ),
+			q        : searchTerm,
+			status   : statusFilter,
+			statusLabel : statusLabel,
+			counts   : counts
+		};
+	}
+
+	/**
+	 * Everything the dashboard needs, calculated from the dummy dataset.
+	 */
+	struct function getDashboard(){
+		var today          = now();
+		var totalProjects  = arrayLen( variables.projects );
+		var activeProjects = 0;
+		var inReviewCount  = 0;
+		var openTasks      = 0;
+		var completedTasks = 0;
+		var totalTasks     = 0;
+		var dueThisWeek    = 0;
+		var overdueCount   = 0;
+		var upcoming       = [];
+		var momentum       = [];
+		var clients        = {};
+		var statusCounts   = {};
+		var breakdown      = [];
+
+		for ( var statusKey in [ "planning", "active", "in_review", "on_hold", "completed" ] ) {
+			statusCounts[ statusKey ] = 0;
+		}
+
+		for ( var project in variables.projects ) {
+			clients[ project.client ] = true;
+			statusCounts[ project.status ] = ( statusCounts[ project.status ] ?: 0 ) + 1;
+
+			if ( project.status == "active" ) {
+				activeProjects++;
+				arrayAppend( momentum, project );
+			} else if ( project.status == "in_review" ) {
+				inReviewCount++;
+			}
+
+			openTasks      += project.openTaskCount;
+			completedTasks += project.doneTaskCount;
+			totalTasks     += project.totalTaskCount;
+
+			if ( project.status != "completed" ) {
+				if ( project.dueInDays >= 0 && project.dueInDays <= 7 ) {
+					dueThisWeek++;
+				}
+				if ( project.dueInDays < 0 ) {
+					overdueCount++;
+				}
+				arrayAppend( upcoming, project );
+			}
+		}
+
+		// Upcoming deadlines sorted by how soon they are due.
+		arraySort( upcoming, function( a, b ){
+			if ( a.dueInDays == b.dueInDays ) return 0;
+			return a.dueInDays < b.dueInDays ? -1 : 1;
+		} );
+		if ( arrayLen( upcoming ) > 5 ) {
+			upcoming = arraySlice( upcoming, 1, 5 );
+		}
+
+		// Active projects with the most momentum first.
+		arraySort( momentum, function( a, b ){
+			if ( a.progressPercent == b.progressPercent ) return 0;
+			return a.progressPercent > b.progressPercent ? -1 : 1;
+		} );
+		if ( arrayLen( momentum ) > 4 ) {
+			momentum = arraySlice( momentum, 1, 4 );
+		}
+
+		for ( var statusKey in [ "planning", "active", "in_review", "on_hold", "completed" ] ) {
+			var meta  = variables.statuses[ statusKey ];
+			var count = statusCounts[ statusKey ];
+			arrayAppend( breakdown, {
+				key     : meta.key,
+				label   : meta.label,
+				tone    : meta.tone,
+				count   : count,
+				percent : totalProjects > 0 ? round( count / totalProjects * 100 ) : 0
+			} );
+		}
+
+		var recentActivity = loadActivity();
+		if ( arrayLen( recentActivity ) > 6 ) {
+			recentActivity = arraySlice( recentActivity, 1, 6 );
+		}
+
+		return {
+			stats : {
+				totalProjects    : totalProjects,
+				clientCount      : structCount( clients ),
+				activeProjects   : activeProjects,
+				inReviewCount    : inReviewCount,
+				openTasks        : openTasks,
+				completedTasks   : completedTasks,
+				totalTasks       : totalTasks,
+				completionPercent: totalTasks > 0 ? round( completedTasks / totalTasks * 100 ) : 0,
+				dueThisWeek      : dueThisWeek,
+				overdueCount     : overdueCount
+			},
+			statusBreakdown : breakdown,
+			upcoming        : upcoming,
+			recentActivity  : recentActivity,
+			momentum        : momentum,
+			today           : today,
+			todayFormatted  : dateFormat( today, "EEEE, MMM d, yyyy" )
+		};
+	}
+
+	/**
+	 * --------------------------------------------------------------------------
+	 * Private helpers
+	 * --------------------------------------------------------------------------
+	 */
+
+	private function loadData(){
+		var raw            = jsonDeserialize( fileRead( variables.contentRoot & "/projects.json" ) );
+		variables.people   = raw.people;
+		variables.projects = [];
+		variables.activity = jsonDeserialize( fileRead( variables.contentRoot & "/activity.json" ) );
+
+		var today = now();
+		for ( var rawProject in raw.projects ) {
+			arrayAppend( variables.projects, decorateProject( rawProject, today ) );
+		}
+	}
+
+	private function decorateProject( required struct raw, required date today ){
+		var statusMeta   = getStatusMeta( arguments.raw.status );
+		var dueDate      = dateAdd( "d", arguments.raw.dueInDays, arguments.today );
+		var startedDate  = dateAdd( "d", -( arguments.raw.startedDaysAgo ), arguments.today );
+		var tasks        = [];
+		var todoTasks    = [];
+		var progressTasks = [];
+		var doneTasks    = [];
+		var taskCount    = arrayLen( arguments.raw.tasks );
+		var doneCount    = 0;
+
+		for ( var rawTask in arguments.raw.tasks ) {
+			var task          = duplicate( rawTask );
+			var taskDueDate   = dateAdd( "d", task.dueInDays, arguments.today );
+			task.dueDate      = taskDueDate;
+			task.dueFormatted = dateFormat( taskDueDate, "MMM d" );
+			task.dueLabel     = getTaskDueLabel( task, arguments.raw.status );
+			task.dueTone      = getTaskDueTone( task, arguments.raw.status );
+			task.priorityLabel = variables.priorityLabels[ task.priority ] ?: "Medium";
+			task.assigneeInfo = personInfo( task.assignee );
+			arrayAppend( tasks, task );
+
+			if ( task.status == "done" ) {
+				doneCount++;
+				arrayAppend( doneTasks, task );
+			} else if ( task.status == "in_progress" ) {
+				arrayAppend( progressTasks, task );
+			} else {
+				arrayAppend( todoTasks, task );
+			}
+		}
+
+		var team = [];
+		for ( var memberName in arguments.raw.team ) {
+			arrayAppend( team, personInfo( memberName ) );
+		}
+
+		var milestones = [];
+		for ( var rawMilestone in arguments.raw.milestones ) {
+			var milestone          = duplicate( rawMilestone );
+			var milestoneDue       = dateAdd( "d", milestone.dueInDays, arguments.today );
+			milestone.dueDate      = milestoneDue;
+			milestone.dueFormatted = dateFormat( milestoneDue, "MMM d");
+			milestone.dueLabel     = milestone.status == "done"
+				? "Completed " & dateFormat( milestoneDue, "MMM d" )
+				: ( milestone.dueInDays < 0
+					? "Due " & dateFormat( milestoneDue, "MMM d" )
+					: ( milestone.dueInDays == 0
+						? "Due today"
+						: "Due in " & milestone.dueInDays & " days" ) );
+			arrayAppend( milestones, milestone );
+		}
+
+		var project = duplicate( arguments.raw );
+		project.statusMeta       = statusMeta;
+		project.statusLabel      = statusMeta.label;
+		project.statusTone       = statusMeta.tone;
+		project.dueDate          = dueDate;
+		project.dueFormatted     = dateFormat( dueDate, "MMM d, yyyy" );
+		project.dueMonth         = dateFormat( dueDate, "MMM" );
+		project.dueDay           = dateFormat( dueDate, "d" );
+		project.dueLabel         = getProjectDueLabel( arguments.raw );
+		project.dueTone          = getProjectDueTone( arguments.raw );
+		project.startedDate      = startedDate;
+		project.startedFormatted = dateFormat( startedDate, "MMM d, yyyy" );
+		project.updatedLabel     = getUpdatedLabel( arguments.raw.updatedHoursAgo );
+		project.ownerInfo        = personInfo( arguments.raw.owner );
+		project.teamInfo         = team;
+		project.milestones       = milestones;
+		project.tasks            = tasks;
+		project.tasksByStatus    = {
+			todo        : todoTasks,
+			in_progress : progressTasks,
+			done        : doneTasks
+		};
+		project.totalTaskCount   = taskCount;
+		project.doneTaskCount    = doneCount;
+		project.openTaskCount    = taskCount - doneCount;
+		project.todoTaskCount    = arrayLen( todoTasks );
+		project.progressTaskCount = arrayLen( progressTasks );
+		project.progressPercent  = taskCount > 0 ? round( doneCount / taskCount * 100 ) : 0;
+		project.teamCount        = arrayLen( team );
+
+		return project;
+	}
+
+	private function personInfo( required string name ){
+		var person = structKeyExists( variables.people, arguments.name )
+			? variables.people[ arguments.name ]
+			: { role: "Studio Team", tone: "slate" };
+
+		return {
+			name     : arguments.name,
+			role     : person.role,
+			tone     : person.tone,
+			initials : getInitials( arguments.name )
+		};
+	}
+
+	private function getInitials( required string name ){
+		var parts  = listToArray( trim( arguments.name ), " " );
+		var result = "";
+
+		for ( var i = 1; i <= min( 2, arrayLen( parts ) ); i++ ) {
+			result &= ucase( left( parts[ i ], 1 ) );
+		}
+
+		return result;
+	}
+
+	private function getStatusMeta( required string status ){
+		if ( structKeyExists( variables.statuses, arguments.status ) ) {
+			return variables.statuses[ arguments.status ];
+		}
+		return { key: arguments.status, label: arguments.status, tone: "completed" };
+	}
+
+	private function getProjectDueLabel( required struct raw ){
+		if ( arguments.raw.status == "completed" ) {
+			return "Delivered " & dateFormat( dateAdd( "d", arguments.raw.dueInDays, now() ), "MMM d" );
+		}
+		if ( arguments.raw.dueInDays < 0 ) {
+			return abs( arguments.raw.dueInDays ) & "d overdue";
+		}
+		if ( arguments.raw.dueInDays == 0 ) {
+			return "Due today";
+		}
+		if ( arguments.raw.dueInDays == 1 ) {
+			return "Due tomorrow";
+		}
+		return "Due in " & arguments.raw.dueInDays & " days";
+	}
+
+	private function getProjectDueTone( required struct raw ){
+		if ( arguments.raw.status == "completed" ) {
+			return "completed";
+		}
+		if ( arguments.raw.dueInDays < 0 ) {
+			return "overdue";
+		}
+		if ( arguments.raw.dueInDays <= 7 ) {
+			return "soon";
+		}
+		return "normal";
+	}
+
+	private function getTaskDueLabel( required struct task, required string projectStatus ){
+		if ( arguments.task.status == "done" ) {
+			return "Completed";
+		}
+		if ( arguments.task.dueInDays < 0 ) {
+			return abs( arguments.task.dueInDays ) & "d overdue";
+		}
+		if ( arguments.task.dueInDays == 0 ) {
+			return "Due today";
+		}
+		return "Due " & dateFormat( dateAdd( "d", arguments.task.dueInDays, now() ), "MMM d" );
+	}
+
+	private function getTaskDueTone( required struct task, required string projectStatus ){
+		if ( arguments.task.status == "done" ) {
+			return "completed";
+		}
+		if ( arguments.task.dueInDays < 0 ) {
+			return "overdue";
+		}
+		if ( arguments.task.dueInDays <= 2 ) {
+			return "soon";
+		}
+		return "normal";
+	}
+
+	private function getUpdatedLabel( required numeric hoursAgo ){
+		if ( arguments.hoursAgo < 1 ) {
+			return "Just now";
+		}
+		if ( arguments.hoursAgo == 1 ) {
+			return "1 hour ago";
+		}
+		if ( arguments.hoursAgo < 24 ) {
+			return arguments.hoursAgo & " hours ago";
+		}
+		if ( arguments.hoursAgo < 48 ) {
+			return "Yesterday";
+		}
+		return floor( arguments.hoursAgo / 24 ) & " days ago";
+	}
+
+	private function loadActivity(){
+		var entries = [];
+		var sorted  = duplicate( variables.activity );
+
+		arraySort( sorted, function( a, b ){
+			if ( a.hoursAgo == b.hoursAgo ) return 0;
+			return a.hoursAgo < b.hoursAgo ? -1 : 1;
+		} );
+
+		for ( var item in sorted ) {
+			var project = getProject( item.projectId );
+			if ( isNull( project ) ) {
+				continue;
+			}
+			arrayAppend( entries, {
+				projectId     : project.id,
+				projectName   : project.name,
+				projectStatus : project.statusTone,
+				projectStatusLabel : project.statusLabel,
+				actor         : item.actor,
+				actorInfo     : personInfo( item.actor ),
+				action        : item.action,
+				hoursAgo      : item.hoursAgo,
+				timeLabel     : getUpdatedLabel( item.hoursAgo )
+			} );
+		}
+
+		return entries;
+	}
+
+}

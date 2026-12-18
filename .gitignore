@@ -1,0 +1,25 @@
+# General + IDE
+.DS_Store
+WEB-INF
+build/**
+
+# Local runtime output
+.tmp/**
+.engine/**
+.cbfs/**
+app/logs/**
+runtime/logs/**
+runtime/classes/**
+tests/results/**
+
+# Node dependencies and logs
+**/node_modules/*
+npm-debug.log
+yarn-error.log
+
+# ColdBox / BoxLang dependencies restored by `box install`
+lib/**
+!lib/java/
+!lib/java/.gitkeep
+!lib/modules/
+!lib/modules/.gitkeep
